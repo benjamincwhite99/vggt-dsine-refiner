@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vggt-dsine-refiner"
+version = "0.1.0"
+description = "Research prototype for refining a VGGT mesh from multi-view monocular normal maps."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "numpy>=1.26,<3",
+  "Pillow>=10,<12",
+  "scipy>=1.12,<2",
+]
+
+[project.scripts]
+vggt-dsine-refiner = "vggt_dsine_refiner.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+  "ruff>=0.9,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
