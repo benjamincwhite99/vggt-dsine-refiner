@@ -150,7 +150,9 @@ def main() -> int:
     logs.mkdir()
     frames = output / "frames"
     masks = output / "masks"
-    python = Path(sys.executable).resolve()
+    # Preserve the virtualenv entrypoint. Resolving this symlink would select
+    # bare /usr/bin/python and silently drop the environment's packages.
+    python = Path(sys.executable)
     environment = os.environ.copy()
     environment["PYTHONPATH"] = str(repo / "src")
     report: dict[str, object] = {
